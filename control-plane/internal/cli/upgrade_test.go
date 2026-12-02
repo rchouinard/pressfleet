@@ -540,7 +540,7 @@ func TestUpgradeRefuses(t *testing.T) {
 		want    string
 	}{
 		{name: "downgrade", version: "v1.3.0", want: "can't be downgraded"},
-		{name: "too old", version: "v0.0.9", want: "upgrades control planes from v0.1.0 or later"},
+		{name: "too old", version: "v0.0.9", want: "upgrades control planes from v1.0.0 or later"},
 		{name: "MariaDB series", version: "v1.2.2", mariaDB: "docker.io/library/mariadb:11.4.2@sha256:00", want: "from the 11.4 to the"},
 		{name: "MariaDB series unknown", version: "v1.2.2", mariaDB: "docker.io/library/mariadb@sha256:00", want: "can't tell the MariaDB release series"},
 	}
