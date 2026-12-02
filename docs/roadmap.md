@@ -390,6 +390,19 @@ Sign in to the dashboard with a passkey alone (§6.2). The MVP two-factor work k
 | --- | --- | --- | --- | --- |
 | [#161](https://github.com/rchouinard/pressfleet/issues/161) | Passwordless passkey sign-in (tracking) | P2 | M | #152, #158 |
 
+### Post-MVP: Tunnels and Edge Proxies
+
+Goal: PressFleet runs first-class behind a tunnel or edge proxy (Cloudflare Tunnel, ngrok, a CDN with proxied DNS, or private-network access such as Tailscale), with no inbound ports required and nothing that silently degrades.
+
+Done when: with the edge settings, the platform needs no publicly published ports; WordPress, the control plane, and the audit log see visitors' real addresses; doctor, go-live, and alias changes verify that each hostname actually reaches this platform through the edge, instead of comparing DNS addresses; certificate-expiry checks report the origin's certificates; the dashboard shows an SFTP address that works through the edge; and direct installs behave exactly as before. (Design doc §4.1, §5.2, §5.8, §6, §7.1)
+
+| # | Issue | Priority | Size | Depends on |
+| --- | --- | --- | --- | --- |
+| [#405](https://github.com/rchouinard/pressfleet/issues/405) | Decision: tunnel and edge proxy support | P0 | S | — |
+| [#406](https://github.com/rchouinard/pressfleet/issues/406) | Docs: running behind a tunnel | P1 | S | — |
+
+**Opened 2026-12-01** after an install behind a locally managed Cloudflare Tunnel answered `503` for everything and its dashboard certificate failed. [tunnels.md](tunnels.md) documents today's behavior and its limitations; #405 proposes a dedicated, loopback-published `edge` entry point that trusts forwarded headers, one trusted-proxy list shared by Traefik, site nginx, and the control plane, a reachability check in place of the DNS address comparison, origin certificate-expiry checks, and a configurable SFTP address. Implementation issues are created once #405 is decided.
+
 ## Open decisions
 
 These must be resolved before the work they block.
@@ -412,6 +425,8 @@ These must be resolved before the work they block.
 | [#212](https://github.com/rchouinard/pressfleet/issues/212) | ~~Kubernetes deployment model~~ **Resolved (2026-11-04):** the plan's recommendations, unchanged: `client-go`, a Helm chart, an operator-provided PostgreSQL, a namespace per site with default-deny NetworkPolicies, ReadWriteOnce site PVCs and a ReadWriteMany data volume, Traefik's CRDs, and `metrics.k8s.io` without `nodes/proxy` (design doc §4.8, [plan](kubernetes-driver-plan.md)) | Post-MVP: Kubernetes Driver | P0 |
 | [#232](https://github.com/rchouinard/pressfleet/issues/232) | MCP server design: authentication, secrets, destructive operations, uploads, local clients, library, tool shape, jobs, endpoint, audit ([plan](mcp-server-plan.md)) | Post-MVP: MCP Server | P0 |
 | [#245](https://github.com/rchouinard/pressfleet/issues/245) | ~~upgrade rollback behavior~~ **Resolved (2026-11-04):** the plan's recommendations: automatic rollback by default (exit `2`), `--no-rollback`, a migration marker, PostgreSQL rolled back only without a migration, `--rollback` once with blocking changes refused unless forced, rollouts held while an upgrade is unconfirmed, no rollback across a MariaDB series, Kubernetes left to Helm (design doc §4.7, [plan](upgrade-rollback-plan.md)) | Post-MVP: Upgrade Rollback | P0 |
+
+| [#405](https://github.com/rchouinard/pressfleet/issues/405) | Tunnel and edge proxy support: scope, `edge` settings, a dedicated trusted entry point, reachability check, origin certificate checks, SFTP address, Kubernetes, tests | Post-MVP: Tunnels and Edge Proxies | P0 |
 
 ## Gaps in the design document
 

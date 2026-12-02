@@ -21,6 +21,7 @@ On a Kubernetes cluster instead of a single Docker host, read [PressFleet on Kub
 | I want to... | Read |
 | --- | --- |
 | Install, upgrade, or recover PressFleet on a Kubernetes cluster (k3s walkthrough included) | [PressFleet on Kubernetes](kubernetes.md) |
+| Run PressFleet behind Cloudflare Tunnel or another tunnel, with no inbound ports | [Running behind a tunnel](tunnels.md) |
 | Upgrade PressFleet | [Upgrading](upgrading.md) (release check, version skew, recovery from a failed upgrade; Helm on Kubernetes) |
 | Recover from losing the server | [Disaster recovery](disaster-recovery.md) |
 | Try a change on a copy of a site, and push it to production | [Staging sites](staging.md) |

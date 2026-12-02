@@ -84,7 +84,7 @@ Other numbers from the test:
 
 Nothing else is published on the host. MariaDB, the object cache, VictoriaMetrics, and the control plane's own port are reachable only on Docker networks. The control plane's API is served through Traefik on the dashboard domain, not on its own port.
 
-Ports 80 and 443 must be reachable from the internet, not just from your office: Let's Encrypt validates certificates from outside. Restrict the SFTP port to your developers' addresses if you can; it needs a registered SSH key, but there is no reason to show it to the world.
+Ports 80 and 443 must be reachable from the internet, not just from your office: Let's Encrypt validates certificates from outside. Behind a tunnel such as Cloudflare Tunnel, no inbound ports are needed; see [Running behind a tunnel](tunnels.md). Restrict the SFTP port to your developers' addresses if you can; it needs a registered SSH key, but there is no reason to show it to the world.
 
 Outbound, the host needs:
 
@@ -110,6 +110,8 @@ Create two records for the host's public IP address before `init`, because `init
 | Preview base domain: wildcard `A` (and `AAAA`) | `*.preview.agency.example` | Every site is reachable on `<slug>.preview.agency.example` as soon as it is created. |
 
 Give `init` the *base* of the wildcard (`preview.agency.example`), not the `*.` form.
+
+Behind a tunnel, both records point at the tunnel instead, and Cloudflare's free edge certificate doesn't cover a preview base domain two levels down: see [Running behind a tunnel](tunnels.md#dns).
 
 - Dedicate the preview base domain to PressFleet. Don't use a domain whose subdomains you use for anything else, since the wildcard answers for all of them.
 - Do not point the preview wildcard anywhere but this host.

@@ -405,7 +405,7 @@ Before a go-live request changes anything, the control plane checks that each do
 
 A domain that fails gets `422 Unprocessable Content` with the problem type `https://github.com/rchouinard/pressfleet/blob/main/docs/configuration.md#dns-check` and one entry per domain in `errors`, saying what it resolves to and which addresses to point it at. Nothing is recorded. Fix the records and send the same request again once they have propagated: the control plane asks its resolver each time, though a resolver that cached the domain's earlier absence may take up to the zone's negative-caching TTL to see a new record.
 
-Hosts behind a CDN or load balancer, whose domains legitimately resolve elsewhere, send `"skip_dns_check": true`. The certificate still needs HTTP-01 requests for the domain to reach this host's port 80.
+Hosts behind a CDN or load balancer, whose domains legitimately resolve elsewhere, send `"skip_dns_check": true`. The certificate still needs HTTP-01 requests for the domain to reach this host's port 80. Behind a tunnel, that means routing challenge requests to port 80: see [Running behind a tunnel](tunnels.md).
 
 ## Preview certificates
 
