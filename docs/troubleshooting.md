@@ -88,6 +88,7 @@ Nothing has changed when you see it. Fix the records and send the request again.
 - **A resolver cached the old answer.** Wait out the zone's negative-caching TTL, then **Check again**.
 - **Behind NAT** the host's own addresses are private. Set `public_ip` ([Settings](configuration.md#settings)); then run `pressfleet upgrade` to apply it.
 - **Behind a CDN or load balancer,** the domain legitimately doesn't resolve to the host. Skip the check ([First steps](first-steps.md#behind-a-cdn-or-load-balancer)).
+- **Behind a tunnel** (Cloudflare Tunnel, ngrok), skip the check too, after routing the domain to the tunnel. Tunnel-specific failures (`503` from every host name, redirect loops, edge certificate errors) are in [Running behind a tunnel](tunnels.md#troubleshooting).
 - **The job failed.** If the status message starts with `going live failed and was reverted`, nothing changed; fix the cause and go live again. If it says go-live didn't finish, the URL rewrite had started: the site serves on its new domains, and going live again with the same domains finishes it.
 
 ## A site won't provision
