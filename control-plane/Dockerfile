@@ -21,7 +21,7 @@ ARG BASE_IMAGE=debian:13.7-slim@sha256:4876fdea29cac1a33a3195f1eb1952feb1fca7dd6
 # the release's SHA256SUMS; the MariaDB client is the Debian trixie package.
 ARG RESTIC_VERSION=0.19.1
 ARG RESTIC_SHA256=f415415624dcc452f2a02b8c33641791a8c6d6d3b65bbb3543fcf9a25151585c
-ARG MARIADB_CLIENT_VERSION=1:11.8.6-0+deb13u1
+ARG MARIADB_CLIENT_VERSION=1:11.8.9+ds-0+deb13u1
 
 # Every RUN that may download sources images/shared/extra-ca.sh first, which
 # trusts the optional extra_ca build secret for that RUN only (builds behind
