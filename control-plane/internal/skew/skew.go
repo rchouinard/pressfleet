@@ -130,7 +130,7 @@ func Check(cli, controlPlane Version) error {
 // upgrade older control planes directly, such as when it drops support for
 // state the oldest ones leave behind; operators then upgrade through an
 // intermediate release first. Release notes name it.
-const MinUpgradeFrom = "v0.1.0"
+const MinUpgradeFrom = "v1.0.0"
 
 // Compare orders two versions: -1 if v is older than w, 0 if they are the
 // same, and +1 if v is newer. A pre-release is older than the release it
