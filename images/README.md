@@ -37,6 +37,12 @@ The build matrix is every WordPress version (latest and pinned) times every PHP 
 
 The scheduled [Image updates workflow](../.github/workflows/image-updates.yml) runs [`update-manifest.sh`](update-manifest.sh) daily and opens a pull request when php.net or wordpress.org report changes, including new releases of the bundled plugins (`shared/plugins.json`). Merging it publishes the new images.
 
+### Approved PHP branches
+
+[`approved-php.json`](approved-php.json) lists the PHP branches that have been verified. `update-manifest.sh` adds a branch only when it is on this list and php.net lists it as supported, so a new release gets no images, and no site can select it, until someone approves it. The list only controls additions: taking a branch off it doesn't remove the branch from `manifest.json`.
+
+To approve a branch, check that the images build and pass [`test.sh`](test.sh) on it, then add it to the list; the next update run adds it to the manifest. The update run doesn't report branches that are waiting for approval.
+
 ## Publishing
 
 The [Images workflow](../.github/workflows/images.yml) builds every image for linux/amd64. Pull requests build without pushing (site images only when `images/` changes, plus the smoke test for the latest WordPress on the newest and oldest PHP branch). Pushes to `main`, `v*` tags, a weekly schedule (uncached, for base image patches), and manual runs on `main` push to GHCR. The control plane image is tagged `sha-<7-char commit>` from `main` and with the tag name (e.g. `v1.2.3`) from releases, matching the version the binary embeds.

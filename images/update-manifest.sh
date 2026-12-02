@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Refreshes images/manifest.json from upstream (issue #20):
 #
-#   - PHP branches and support dates from php.net. Every branch php.net lists
-#     as supported is added; dates of branches already in the manifest are
+#   - PHP branches and support dates from php.net. A branch is added when
+#     php.net lists it as supported and it is in the approved list
+#     (approved-php.json); dates of branches already in the manifest are
 #     updated. Branches that reached end of life stay (the control plane
 #     reports them as EOL; images/matrix.sh stops building them) until they
 #     are removed by hand.
@@ -29,6 +30,7 @@
 #
 # Environment:
 #   MANIFEST        manifest path (default: manifest.json next to this script)
+#   PHP_APPROVED    approved PHP branches path (default: approved-php.json next to this script)
 #   PLUGINS         plugin list path (default: shared/plugins.json next to this script)
 #   MATRIX_DATE     "today" as YYYY-MM-DD, UTC (default: the current date)
 #   PHP_BRANCHES_URL, WP_VERSION_CHECK_URL, WP_STABLE_CHECK_URL,
@@ -38,6 +40,7 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 manifest="${MANIFEST:-$here/manifest.json}"
+php_approved="${PHP_APPROVED:-$here/approved-php.json}"
 plugins="${PLUGINS:-$here/shared/plugins.json}"
 today="${MATRIX_DATE:-$(date -u +%F)}"
 php_url="${PHP_BRANCHES_URL:-https://www.php.net/releases/branches.php}"
@@ -59,6 +62,12 @@ fetch() {
 fetch "$php_url" >"$tmp/branches.json"
 jq -e 'type == "array" and length > 0' "$tmp/branches.json" >/dev/null || {
 	echo "update-manifest: unexpected response from $php_url" >&2
+	exit 1
+}
+
+# A broken approved list must fail the run, not silently approve nothing.
+jq -e 'type == "array" and all(.[]; type == "string")' "$php_approved" >/dev/null || {
+	echo "update-manifest: $php_approved is not a JSON array of strings" >&2
 	exit 1
 }
 
@@ -160,12 +169,14 @@ done <"$tmp/older.jsonl"
 
 # --- Rewrite -----------------------------------------------------------------
 jq --slurpfile branches "$tmp/branches.json" --arg today "$today" \
-	--slurpfile latest "$tmp/latest.json" --slurpfile pinned "$tmp/pinned.jsonl" '
+	--slurpfile latest "$tmp/latest.json" --slurpfile pinned "$tmp/pinned.jsonl" \
+	--slurpfile approved "$php_approved" '
 	def date: .[0:10];
 	def upstream: [$branches[0][]
 		| select(.branch | test("^[0-9]+\\.[0-9]+$"))
 		| {version: .branch, activeSupportEnds: (.active_support_end | date), securitySupportEnds: (.security_support_end | date), state}];
-	def supported: [upstream[] | select((.state == "stable" or .state == "security") and .securitySupportEnds >= $today)];
+	def supported: [upstream[] | select((.state == "stable" or .state == "security") and .securitySupportEnds >= $today
+		and (.version as $v | any($approved[0][]; . == $v)))];
 	(upstream | map({key: .version, value: .}) | from_entries) as $up
 	| .php = ([.php[] | if $up[.version] then $up[.version] | del(.state) else . end]
 		+ [supported[] | del(.state)]
