@@ -24,11 +24,18 @@
   ],
   "wordpress": {
     "latest": {
-      "version": "7.1.5",
-      "sha1": "f79cd80a8f8152edd88ef9be859ae765f2ec6c36",
-      "published": "2026-12-02",
-      "dbVersion": 61833
+      "version": "7.2",
+      "sha1": "c637150bf7f49be7027514ba96cc3ff5389caf40",
+      "published": "2026-12-11",
+      "dbVersion": 64486
     },
-    "pinned": []
+    "pinned": [
+      {
+        "version": "7.1.5",
+        "sha1": "f79cd80a8f8152edd88ef9be859ae765f2ec6c36",
+        "published": "2026-12-02",
+        "dbVersion": 61833
+      }
+    ]
   }
 }
