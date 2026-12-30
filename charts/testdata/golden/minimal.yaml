@@ -1420,7 +1420,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: mariadb
-          image: "docker.io/library/mariadb:12.3.3@sha256:0bc74b350f89ce2e1c4e69e3bfd920139498fae237141cad57315c03484020c8"
+          image: "docker.io/library/mariadb:12.3.4@sha256:535cf0cf5ce7a526af8f544d8ec92f75c4ca349e40fa9ef6a3d69cee7d7c098c"
           env:
             - name: MARIADB_ROOT_PASSWORD_FILE
               value: /run/secrets/mariadb_root_password
@@ -2272,7 +2272,7 @@ spec:
             - upgrade-preflight
             - "--from-version="
             - "--from-mariadb-image="
-            - "--to-mariadb-image=docker.io/library/mariadb:12.3.3@sha256:0bc74b350f89ce2e1c4e69e3bfd920139498fae237141cad57315c03484020c8"
+            - "--to-mariadb-image=docker.io/library/mariadb:12.3.4@sha256:535cf0cf5ce7a526af8f544d8ec92f75c4ca349e40fa9ef6a3d69cee7d7c098c"
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
