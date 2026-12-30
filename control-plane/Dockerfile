@@ -8,7 +8,7 @@
 #
 # or `make image`. Base images are pinned by linux/amd64 digest.
 
-ARG GO_IMAGE=golang:1.27.3-trixie@sha256:8aa2821993207ae840ce09e4223217efcd14e01f71525db734faf4232bd59999
+ARG GO_IMAGE=golang:1.27.5-trixie@sha256:187ee4553ae5186379f8d809ee20c9d2936de4d3054a5deedc189ec6128be5f2
 # Source of the docker CLI and Compose v2 plugin. Both are static binaries.
 ARG DOCKER_CLI_IMAGE=docker:29.9.2-cli@sha256:46d89b565041ec4d08f8a7657b4f4b08c8425a87896249f7ae1a10514235b7e6
 # Builds the dashboard (ui/), which the binary embeds. Only used at build time.
