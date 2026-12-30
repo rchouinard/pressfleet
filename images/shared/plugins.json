@@ -7,8 +7,8 @@
     },
     {
       "slug": "redis-cache",
-      "version": "3.1.1",
-      "sha256": "551121b940085387596361b389c255bb1a08f3f69766f6ef6bb2decaa6d9c387"
+      "version": "3.1.2",
+      "sha256": "3bb0655d810ade7d9f09bc5c59ba790ad9bc16619a042b5b97036d7747a9d26b"
     },
     {
       "slug": "two-factor",
