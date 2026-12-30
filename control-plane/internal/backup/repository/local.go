@@ -30,7 +30,7 @@ func (m *Manager) prepareLocalDir(dir string) error {
 	if err := m.chgrp(dir, func() error { return os.Lchown(dir, -1, m.gid) }); err != nil {
 		return err
 	}
-	if err := os.Chmod(dir, repositoryDirMode); err != nil {
+	if err := os.Chmod(dir, repositoryDirMode); err != nil { //nolint:gosec // G302: the repository group (restic tasks) must share this directory, so 2770 is intended
 		return fmt.Errorf("setting repository directory mode: %w", err)
 	}
 	return nil
