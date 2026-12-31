@@ -165,7 +165,7 @@ func TestAdminLogin(t *testing.T) {
 	}
 	// loggedInAs reads the account's profile page, which only an
 	// administrator's session reaches, and returns the user it shows.
-	userLogin := regexp.MustCompile(`id="user_login" value="([^"]*)"`)
+	userLogin := regexp.MustCompile(`id="user_login"[^>]*\svalue="([^"]*)"`)
 	loggedInAs := func(t *testing.T, b *http.Client, site client.Site) string {
 		t.Helper()
 		resp, body := ingressGet(t, b, "https://"+site.PreviewDomain+"/wp-admin/profile.php", nil)

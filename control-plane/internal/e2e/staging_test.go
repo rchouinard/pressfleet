@@ -538,8 +538,8 @@ func TestStagingSites(t *testing.T) {
 		// suite's images are all of one WordPress release.
 		parts := strings.Split(latest, ".")
 		minor, err := strconv.Atoi(parts[1])
-		if err != nil || len(parts) != 3 {
-			t.Fatalf("the latest release %s isn't x.y.z", latest)
+		if err != nil || len(parts) < 2 || len(parts) > 3 {
+			t.Fatalf("the latest release %s isn't x.y or x.y.z", latest)
 		}
 		branch := parts[0] + "." + strconv.Itoa(minor+1)
 		newer := branch + ".0"
