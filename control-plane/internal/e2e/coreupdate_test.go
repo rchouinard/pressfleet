@@ -79,9 +79,13 @@ func TestCoreUpdate(t *testing.T) {
 	e2e.EnsureImages(t, base.PHP, base.Nginx)
 
 	// The stand-in releases.
+	// A major release is x.y (7.2), its point releases x.y.z (7.2.1).
 	parts := strings.Split(latest, ".")
+	if len(parts) == 2 {
+		parts = append(parts, "0")
+	}
 	if len(parts) != 3 {
-		t.Fatalf("the latest release %s isn't x.y.z", latest)
+		t.Fatalf("the latest release %s isn't x.y or x.y.z", latest)
 	}
 	z, err := strconv.Atoi(parts[2])
 	if err != nil {
